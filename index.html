@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nook — рейтинги игр</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <input type="checkbox" id="burger-toggle" class="burger-toggle">
+
+            <label for="burger-toggle" class="burger-button">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <ul class="main-nav">
+                <li class="nav-brand">
+                    <a href="index.html">Nook</a>
+                </li>
+
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="games.html">Игры</a></li>
+                <li><a href="leaderboard.html">Рекорды</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+
+                <li id="admin-nav-item" style="display: none;">
+                    <a href="admin.html">Админка</a>
+                </li>
+
+                <li class="auth-nav-item">
+                    <button type="button" class="login-btn" id="login-btn">
+                        Войти
+                    </button>
+
+                    <div class="user-menu" id="user-menu" style="display: none;">
+                        <span class="user-name" id="user-name"></span>
+                        <button type="button" class="logout-btn-small" id="logout-btn">
+                            Выйти
+                        </button>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <img src="img/Nook.png" alt="Логотип Nook" width="320">
+            <h1>Рейтинги компьютерных игр</h1>
+            <p>Делитесь мнением и выбирайте лучшие игры</p>
+        </section>
+
+        <section class="info">
+            <div>
+                <h2>Как это работает</h2>
+                <ol>
+                    <li>Откройте раздел «Игры» в верхнем меню</li>
+                    <li>Выберите игру и посмотрите её рейтинг</li>
+                    <li>Добавьте свою оценку или новую игру</li>
+                    <li>Загляните в «Рекорды» и добавьте свой результат</li>
+                </ol>
+            </div>
+            <div>
+                <h2>Что внутри</h2>
+                <ul>
+                    <li>Каталог игр с поиском и фильтрами</li>
+                    <li>Таблица рекордов игроков</li>
+                    <li>Личный аккаунт для добавления и редактирования</li>
+                    <li>Отдельная админ-панель для управления базой</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Nook · <a href="site2.html">Вторая страница</a> · <a href="https://ruc.su" target="_blank">Сайт университета</a></p>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+        import { getFirestore } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+        import { getAuth } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyB92UoRVca0T_Cv_TlRdPy-cWsOZZC4u1Q",
+            authDomain: "nook-74207.firebaseapp.com",
+            projectId: "nook-74207",
+            storageBucket: "nook-74207.firebasestorage.app",
+            messagingSenderId: "889393910276",
+            appId: "1:889393910276:web:c71cd5bd245692140bdb51"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        window.db = db;
+        window.auth = auth;
+        window.firebaseReady = true;
+    </script>
+
+    <div class="auth-modal" id="auth-modal">
+        <div class="auth-modal-window">
+
+            <button type="button" class="modal-close" id="close-auth-modal">
+                &times;
+            </button>
+
+            <h2 class="auth-title">Аккаунт Nook</h2>
+
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" id="login-tab">
+                    Вход
+                </button>
+
+                <button type="button" class="auth-tab" id="register-tab">
+                    Регистрация
+                </button>
+            </div>
+
+            <form class="auth-form" id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Электронная почта</label>
+                    <input type="email" id="login-email" placeholder="Nook@mail.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Пароль</label>
+                    <input type="password" id="login-password" placeholder="Введите пароль" required>
+                </div>
+
+                <button type="submit" class="auth-btn">Войти</button>
+            </form>
+
+            <form class="auth-form" id="register-form" style="display: none;">
+                <div class="form-group">
+                    <label for="register-name">Имя пользователя</label>
+                    <input type="text" id="register-name" placeholder="Удобнее для вас?" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="register-email">Электронная почта</label>
+                    <input type="email" id="register-email" placeholder="Nook@mail.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="register-password">Пароль</label>
+                    <input type="password" id="register-password" placeholder="Минимум 6 символов" minlength="6" required>
+                </div>
+
+                <button type="submit" class="auth-btn">Зарегистрироваться</button>
+            </form>
+
+            <p id="auth-message"></p>
+        </div>
+    </div>
+</body>
+</html>
