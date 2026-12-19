@@ -32,8 +32,8 @@ Nook — учебный вебсайт для просмотра и оценки
 
 ## Ссылки
 
-- **Сайт:** https://afiree.github.io/GGRatings/
-- **GitHub:** https://github.com/AFiree/GGRatings
+- **Сайт:** https://st961623-lang.github.io/my-game-site/
+- **GitHub:** https://github.com/st961623-lang/my-game-site.git
 
 ## Запуск
 
